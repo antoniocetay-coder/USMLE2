@@ -1,0 +1,6 @@
+fastapi>=0.116,<1
+google-genai>=1.27,<2
+httpx>=0.28,<1
+pydantic>=2.11,<3
+pytest>=8.4,<9
+uvicorn[standard]>=0.35,<1

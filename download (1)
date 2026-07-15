@@ -1,0 +1,88 @@
+"use client";
+
+import { BarChart3, BookOpen, History, Home, Play, Settings, Target } from "lucide-react";
+import { useState } from "react";
+
+const nav = [
+  { label: "Hoje", icon: Home },
+  { label: "Estudar", icon: BookOpen },
+  { label: "Foco", icon: Target },
+  { label: "Analytics", icon: BarChart3 },
+  { label: "Histórico", icon: History },
+];
+
+const modes = ["Interleaved", "QBank", "Review"] as const;
+
+export default function HomePage() {
+  const [mode, setMode] = useState<(typeof modes)[number]>("Interleaved");
+  const [started, setStarted] = useState(false);
+
+  return (
+    <main className="app-shell">
+      <aside className="sidebar" aria-label="Navegação principal">
+        <div className="brand"><span>U</span><strong>USMLE Focus</strong></div>
+        <nav>
+          {nav.map(({ label, icon: Icon }, index) => (
+            <button className={index === 0 ? "nav-item active" : "nav-item"} key={label}>
+              <Icon size={19} strokeWidth={1.8} /><span>{label}</span>
+            </button>
+          ))}
+        </nav>
+        <button className="nav-item settings"><Settings size={19} /><span>Configurações</span></button>
+      </aside>
+
+      <section className="workspace">
+        <header className="topbar">
+          <div className="mobile-brand">USMLE Focus</div>
+          <div className="step-label">STEP 1</div>
+        </header>
+
+        <div className="content">
+          <p className="eyebrow">QUARTA-FEIRA · HOJE</p>
+          <h1>Bom dia.<br />Vamos construir domínio.</h1>
+          <p className="summary">12 revisões · 5 questões · cerca de 28 minutos</p>
+
+          <article className="session-card">
+            <div className="session-copy">
+              <p className="card-kicker">SESSÃO RECOMENDADA</p>
+              <h2>{mode === "Interleaved" ? "Revisão intercalada" : mode}</h2>
+              <p>Questões e revisões selecionadas a partir das suas maiores lacunas.</p>
+            </div>
+
+            <div className="mode-switch" aria-label="Modo de estudo">
+              {modes.map((item) => (
+                <button key={item} className={mode === item ? "selected" : ""} onClick={() => setMode(item)}>
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            <div className="progress-row"><span>Progresso de hoje</span><strong>42%</strong></div>
+            <div className="progress-track"><div /></div>
+
+            <button className="start-button" onClick={() => setStarted(true)}>
+              <Play size={17} fill="currentColor" /> {started ? "Sessão pronta" : "Iniciar sessão"}
+            </button>
+          </article>
+
+          <section className="stats" aria-label="Resumo do desempenho">
+            <div><span>Domínio geral</span><strong>68%</strong><small>+4% esta semana</small></div>
+            <div><span>Sequência</span><strong>7 dias</strong><small>Melhor: 12 dias</small></div>
+            <div><span>Próxima revisão</span><strong>18:30</strong><small>12 cartões</small></div>
+          </section>
+
+          <section className="weak-focus">
+            <div><p className="card-kicker">FOCO SUGERIDO</p><h3>Fisiologia renal</h3><p>Seu desempenho caiu em transporte tubular nas últimas sessões.</p></div>
+            <button>Praticar agora</button>
+          </section>
+        </div>
+      </section>
+
+      <nav className="mobile-nav" aria-label="Navegação móvel">
+        {nav.slice(0, 4).map(({ label, icon: Icon }, index) => (
+          <button className={index === 0 ? "active" : ""} key={label}><Icon size={20} /><span>{label}</span></button>
+        ))}
+      </nav>
+    </main>
+  );
+}
